@@ -56,6 +56,10 @@ assert "curtains are next" in LINE, "curtains punchline must be present"
 assert "desk" in LINE and "keyboard" in LINE, "desk + keyboard must be named"
 # Single idea only: no second joke, no bare list of complaints.
 assert LINE.count(".") <= 3, "too many sentences for one idea"
+# No borrowed hype words: a cat complaining in plain words is funnier
+# than a review padded with launch-copy adjectives.
+for hype in ("revolutionary", "next generation", "game-changing"):
+    assert hype not in LINE.lower(), f"hype word {hype!r} does not belong in a cat review"
 
 out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out_dir, exist_ok=True)
